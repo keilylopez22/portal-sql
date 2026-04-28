@@ -1,0 +1,16 @@
+@using System.Data
+@model DataTable
+@{ ViewData["Title"] = "Órdenes Abiertas por Placa"; }
+
+<h4>@ViewData["Title"]</h4>
+<form method="post" class="row g-2 align-items-end">
+    <div class="col-md-4">
+        <label class="form-label">Placa</label>
+        <input name="placa" class="form-control" value="@ViewBag.Placa" placeholder="Ej: 7722" required />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+@await Html.PartialAsync("_Tabla", Model)

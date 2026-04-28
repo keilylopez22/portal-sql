@@ -1,0 +1,28 @@
+@using System.Data
+@model DataTable
+@{ ViewData["Title"] = "Material Más Utilizado"; }
+
+<h4>@ViewData["Title"]</h4>
+<form method="post" class="row g-2 align-items-end">
+    <div class="col-md-2">
+        <label class="form-label">Código Sucursal</label>
+        <input type="number" name="codigoSucursal" class="form-control" value="@ViewBag.CodigoSucursal" placeholder="Ej: 1" required />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Fecha Inicio</label>
+        <input type="date" name="fechaInicio" class="form-control" value="@ViewBag.FechaInicio" required />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label">Fecha Fin</label>
+        <input type="date" name="fechaFin" class="form-control" value="@ViewBag.FechaFin" required />
+    </div>
+    <div class="col-md-2">
+        <label class="form-label">Tipo Movimiento</label>
+        <input type="number" name="codigoTipoMovimiento" class="form-control" value="9" />
+    </div>
+    <div class="col-auto">
+        <button class="btn btn-primary">Buscar</button>
+    </div>
+</form>
+
+@await Html.PartialAsync("_Tabla", Model)

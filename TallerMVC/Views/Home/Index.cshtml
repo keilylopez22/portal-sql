@@ -1,0 +1,86 @@
+@{ ViewData["Title"] = "Inicio"; }
+
+<h4 class="mb-4">Sistema de Reportes - Taller</h4>
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">🚗 Órdenes Abiertas por Placa</h6>
+                <p class="card-text text-muted small">Consulta las órdenes de trabajo pendientes filtrando por número de placa.</p>
+                <a asp-controller="Reportes" asp-action="OrdenesPorPlaca" class="btn btn-sm btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">📋 Detalle Cotización por Proveedor</h6>
+                <p class="card-text text-muted small">Detalle de cotizaciones por período y proveedor.</p>
+                <a asp-controller="Reportes" asp-action="DetalleCotizacion" class="btn btn-sm btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">🏆 Marcas Más Atendidas</h6>
+                <p class="card-text text-muted small">Ranking de marcas de vehículos atendidas en un período.</p>
+                <a asp-controller="Reportes" asp-action="MarcasAtendidas" class="btn btn-sm btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">🔩 Material Más Utilizado</h6>
+                <p class="card-text text-muted small">Material con mayor consumo por sucursal y período.</p>
+                <a asp-controller="Reportes" asp-action="MaterialMasUtilizado" class="btn btn-sm btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">🏪 Sucursal con Más Ventas por Mes</h6>
+                <p class="card-text text-muted small">Sucursal líder en ventas mes a mes.</p>
+                <a asp-controller="Reportes" asp-action="SucursalVentasMes" class="btn btn-sm btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">📊 Reporte de Ventas Detallado</h6>
+                <p class="card-text text-muted small">Ventas por taller, sucursal, tipo de cliente y mes.</p>
+                <a asp-controller="Reportes" asp-action="ReporteVentasDetallado" class="btn btn-sm btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">🗺️ Ventas por Región</h6>
+                <p class="card-text text-muted small">Total de ventas agrupado por departamento y municipio.</p>
+                <a asp-controller="Reportes" asp-action="VentasPorRegion" class="btn btn-sm btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">🚘 Ventas por Marca y Línea</h6>
+                <p class="card-text text-muted small">Total de ventas desglosado por marca y línea de automóvil.</p>
+                <a asp-controller="Reportes" asp-action="VentasPorMarcaLinea" class="btn btn-sm btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h6 class="card-title">⭐ Producto Más Utilizado</h6>
+                <p class="card-text text-muted small">Producto con mayor uso en órdenes de trabajo por período.</p>
+                <a asp-controller="Reportes" asp-action="ProductoMasUtilizado" class="btn btn-sm btn-outline-primary">Abrir</a>
+            </div>
+        </div>
+    </div>
+</div>

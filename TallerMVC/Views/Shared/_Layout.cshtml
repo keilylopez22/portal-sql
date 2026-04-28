@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Taller Sistema</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+    <style>
+        body { background: #f8f9fa; }
+        .navbar-brand { font-weight: bold; }
+        table { font-size: 0.9rem; }
+        #loading-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            z-index: 9999;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+        }
+        #loading-overlay.show { display: flex; }
+        .loading-box {
+            background: #fff;
+            border-radius: 12px;
+            padding: 32px 48px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+        }
+        .loading-box p { margin: 12px 0 0; font-size: 1.1rem; color: #333; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">🔧 Taller Sistema</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menu">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Órdenes</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-controller="Reportes" asp-action="OrdenesPorPlaca">Órdenes Abiertas por Placa</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Compras</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-controller="Reportes" asp-action="DetalleCotizacion">Detalle Cotización por Proveedor</a></li>
+                            <li><a class="dropdown-item" asp-controller="Reportes" asp-action="MaterialMasUtilizado">Material Más Utilizado</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Atenciones</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-controller="Reportes" asp-action="MarcasAtendidas">Marcas Más Atendidas</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">Ventas</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" asp-controller="Reportes" asp-action="SucursalVentasMes">Sucursal con Más Ventas por Mes</a></li>
+                            <li><a class="dropdown-item" asp-controller="Reportes" asp-action="ReporteVentasDetallado">Reporte Ventas Detallado</a></li>
+                            <li><a class="dropdown-item" asp-controller="Reportes" asp-action="VentasPorRegion">Ventas por Región</a></li>
+                            <li><a class="dropdown-item" asp-controller="Reportes" asp-action="VentasPorMarcaLinea">Ventas por Marca y Línea</a></li>
+                            <li><a class="dropdown-item" asp-controller="Reportes" asp-action="ProductoMasUtilizado">Producto Más Utilizado</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+    <div id="loading-overlay">
+        <div class="loading-box">
+            <div class="spinner-border text-primary" style="width:3rem;height:3rem;" role="status"></div>
+            <p>⏳ Procesando consulta, por favor espere...</p>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.querySelectorAll('form').forEach(function(form) {
+            form.addEventListener('submit', function() {
+                document.getElementById('loading-overlay').classList.add('show');
+            });
+        });
+    </script>
+</body>
+</html>
