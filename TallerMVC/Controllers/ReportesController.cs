@@ -25,7 +25,7 @@ namespace TallerMVC.Controllers
         public IActionResult DetalleCotizacion() => View(new DataTable());
 
         [HttpPost]
-        public IActionResult DetalleCotizacion(DateTime fechaInicio, DateTime fechaFin, string? proveedor)
+        public IActionResult DetalleCotizacion(DateTime fechaInicio, DateTime fechaFin, string proveedor)
         {
             var dt = _db.EjecutarSP("Sp_DetalleCotizacion_PorProveedor",
                 new() { ["@FechaInicio"] = fechaInicio, ["@FechaFin"] = fechaFin, ["@Proveedor"] = proveedor });
